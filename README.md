@@ -166,6 +166,35 @@ Useful API endpoints during development:
 - `GET /auth/me` — check current session
 - `GET /auth/method` — see active auth method
 
+## Commit hooks and CI
+
+Install the hooks once per clone (Linux, WSL or a devcontainer; needs Python 3 and git):
+
+```sh
+sudo apt install pipx   # or: python3 -m pip install --user pipx
+pipx ensurepath         # then open a new shell
+pipx install pre-commit
+pre-commit install      # installs the pre-commit, commit-msg and pre-push hooks
+```
+
+The first commit builds Betterleaks from source (pre-commit fetches Go if needed), so it takes a minute once. The hooks then:
+
+- **pre-commit:** scan the staged changes for secrets (Betterleaks)
+- **commit-msg:** require [Conventional Commits](https://www.conventionalcommits.org) (`feat: ...`, `fix: ...`) and reject AI attribution lines
+- **pre-push:** scan the commits being pushed for secrets
+
+CI (`.github/workflows/ci.yml`) runs on every pull request and push to `main`: `pnpm lint` and `pnpm build`, a Docker build of `apps/api` and `apps/frontend` (no push), the commit checks, and the Betterleaks scan. The `ci-ok` job aggregates them and is the only check the `main` ruleset requires. There are no tests yet; the workflow marks where `pnpm test` goes.
+
+### Secret scanning
+
+If Betterleaks reports a real secret (output is redacted):
+
+1. **Rotate it first.** Revoke or change the key or password at its source. Once a commit is pushed, assume the secret is public; deleting it from git does not undo that.
+2. Remove it from the code (use `secrets/` or `.env`, both gitignored) and amend or rewrite the unpushed commits.
+3. A false positive goes in `.betterleaks.toml`'s `filter`, as narrow as possible, in its own PR. CI scans with the config from the PR's base branch, so a PR can't allowlist its own finding. Inline `gitleaks:allow` comments are ignored.
+
+Scan the full history yourself with `pre-commit run betterleaks-push --hook-stage pre-push --all-files`.
+
 ## Deployment
 
 Deployments are automated via GitHub Actions. To trigger them:
