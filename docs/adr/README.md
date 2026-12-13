@@ -7,6 +7,7 @@ update the old one's status.
 | ADR | Decision | Status |
 |-----|----------|--------|
 | [0001](0001-cd-runs-only-after-ci.md) | CD runs only after CI succeeds: one pipeline chained with `needs` | Proposed |
+| [0002](0002-build-once-promote-by-digest.md) | Build once, promote the same image by digest | Proposed |
 
 Template:
 
