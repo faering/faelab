@@ -41,7 +41,7 @@ export interface VideoPlayerProps {
  * 
  * The actual implementation (Plyr, react-player, etc.) is abstracted away.
  */
-export const VideoPlayer: React.FC<VideoPlayerProps> = (_props) => {
+export const VideoPlayer: React.FC<VideoPlayerProps> = () => {
   // This is imported from the barrel export and will be
   // automatically replaced with the actual implementation
   throw new Error('VideoPlayer must be imported from the barrel export (index.ts)');

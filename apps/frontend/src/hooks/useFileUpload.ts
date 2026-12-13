@@ -48,14 +48,14 @@ export function useFileUpload(type: UploadType) {
             try {
               const result = JSON.parse(xhr.responseText) as UploadResult;
               resolve(result);
-            } catch (e) {
+            } catch {
               reject(new Error('Invalid server response'));
             }
           } else {
             try {
               const errorData = JSON.parse(xhr.responseText) as UploadError;
               reject(new Error(errorData.error || 'Upload failed'));
-            } catch (e) {
+            } catch {
               reject(new Error(`Upload failed with status ${xhr.status}`));
             }
           }
