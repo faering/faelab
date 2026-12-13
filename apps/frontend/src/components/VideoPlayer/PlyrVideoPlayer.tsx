@@ -59,7 +59,6 @@ export const PlyrVideoPlayer: React.FC<VideoPlayerProps> = ({
       <Plyr
         source={videoSrc}
         options={plyrOptions}
-        /* @ts-ignore - plyr-react types are incomplete */
         title={title}
       />
     </div>
