@@ -19,6 +19,9 @@ const Header = () => {
   const [authMethod, setAuthMethod] = useState<'github' | 'local' | 'unknown'>('unknown');
   const [authStatus, setAuthStatus] = useState<'checking' | 'authenticated' | 'unauthenticated' | 'error'>('checking');
   const authRequestIdRef = useRef(0);
+  // Dropdown open state for the Projects menu
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -144,10 +147,6 @@ const Header = () => {
               {/* Menu buttons */}
               <div className="flex items-center space-x-8">
               {(() => {
-                // Dropdown open state for Projects menu
-                const [dropdownOpen, setDropdownOpen] = useState(false);
-                let dropdownTimeout: NodeJS.Timeout | null = null;
-
                 return navLinks.map((link) => {
                   const isHashLink = link.to.startsWith('/#');
                   const sectionId = isHashLink ? link.to.slice(2) : null;
@@ -159,11 +158,11 @@ const Header = () => {
                         key={link.label}
                         className="relative"
                         onMouseEnter={() => {
-                          if (dropdownTimeout) clearTimeout(dropdownTimeout);
+                          if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
                           setDropdownOpen(true);
                         }}
                         onMouseLeave={() => {
-                          dropdownTimeout = setTimeout(() => setDropdownOpen(false), 180);
+                          dropdownTimeoutRef.current = setTimeout(() => setDropdownOpen(false), 180);
                         }}
                       >
                         <Link
