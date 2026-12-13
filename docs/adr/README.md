@@ -9,6 +9,7 @@ update the old one's status.
 | [0001](0001-cd-runs-only-after-ci.md) | CD runs only after CI succeeds: one pipeline chained with `needs` | Proposed |
 | [0002](0002-build-once-promote-by-digest.md) | Build once, promote the same image by digest | Proposed |
 | [0003](0003-health-checked-deploys-with-rollback.md) | Health-checked deploys with automatic rollback (blue/green to revisit) | Proposed |
+| [0004](0004-staging-auto-production-on-approval.md) | Staging deploys automatically, production on the user's approval, same digest | Proposed |
 
 Template:
 
