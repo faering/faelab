@@ -48,6 +48,8 @@ flowchart TB
 
 Images are built in GitHub Actions and pushed to GHCR. The VPS pulls pre-built images — nothing is built on the server.
 
+Proposed changes to this pipeline are recorded as architecture decisions in [`docs/adr/`](docs/adr/README.md).
+
 ```
 Push to main
   └─► build.yml       builds api + frontend → ghcr.io/.../api:main + sha-xxxxxxx
