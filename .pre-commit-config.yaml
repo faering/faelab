@@ -1,0 +1,41 @@
+# Commit guardrails (README "Commit hooks"). Install once per clone:
+#   pre-commit install
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  # ---- Secrets (Betterleaks) ------------------------------------------------
+  # pre-commit builds the pinned commit from source (Go is fetched if missing). CI's
+  # `secrets` job re-runs the pre-push hook over every PR's commits, so skipping a hook
+  # locally doesn't help.
+  - repo: https://github.com/betterleaks/betterleaks
+    rev: 39d5bdcf34db54e944facac5cf6e8b03db5e2b99 # frozen: v1.10.1
+    hooks:
+      # Staged changes, on every commit.
+      - id: betterleaks
+        name: betterleaks (staged changes)
+        args: [--config=.betterleaks.toml, --ignore-gitleaks-allow, --no-banner]
+      # The commits being pushed (same binary, our script for the range). always_run: a
+      # range whose net diff is empty can still add and remove a secret.
+      - id: betterleaks
+        alias: betterleaks-push
+        name: betterleaks (commits being pushed)
+        entry: scripts/secret-scan.sh
+        stages: [pre-push]
+        always_run: true
+
+  # ---- Conventional Commits -------------------------------------------------
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: fb3d172721d67324b2b85cce07abe9caa3cea492 # frozen: v4.20.1
+    hooks:
+      - id: commitizen
+        stages: [commit-msg]
+
+  - repo: local
+    hooks:
+      # No AI attribution in commit messages (CI checks the PR title and body too).
+      - id: no-ai-attribution
+        name: no AI attribution in the commit message
+        language: pygrep
+        entry: '(?i)co-authored-by:.*(claude|anthropic)|generated with \[?claude|claude\.com/claude-code|claude\.ai/code/session'
+        stages: [commit-msg]
