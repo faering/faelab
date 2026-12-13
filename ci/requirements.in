@@ -1,0 +1,4 @@
+# CI tools, installed with pip --require-hashes. Regenerate ci/requirements.txt:
+#   uv pip compile --universal --generate-hashes ci/requirements.in -o ci/requirements.txt
+commitizen
+pre-commit
