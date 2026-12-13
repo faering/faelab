@@ -1,0 +1,18 @@
+# Betterleaks config (README "Secret scanning"): the built-in rules, plus an allowlist
+# for proven false positives only, each kept as narrow as possible.
+# CI scans a PR with this file from the PR's BASE branch, so a change here takes effect
+# only once it is merged: a PR can't allowlist its own leak.
+
+# Skip a finding when this is true (Expr). One case per proven false positive:
+# - placeholder values in the .env.example templates (CHANGE_ME)
+# - pgAdmin's local-dev default password in docker-compose.yml, in the two commits that had
+#   it (Jan 2026, before any deploy; replaced by a Docker secret in be7643c)
+# Top-level keys must stay above [extend], or TOML puts them inside that table.
+filter = '''
+(attributes["path"] matches `(^|/)\.env\.example$` && finding["secret"] contains "CHANGE_ME")
+|| (finding["rule_id"] == "generic-password" && attributes["path"] == "docker-compose.yml"
+    && attributes["git.sha"] in ["db760e0917aab2839ae724acfda2e70a8475307e", "f4b569a953de8750b69c40246e04325e73a7bf14"])
+'''
+
+[extend]
+useDefault = true
