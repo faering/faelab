@@ -1,0 +1,13 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "deny": [
+      "mcp__github__merge_pull_request",
+      "Bash(gh pr merge:*)"
+    ]
+  }
+}
