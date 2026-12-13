@@ -12,7 +12,7 @@ export default function VideosPage() {
     createdAt?: string | Date;
     updatedAt?: string | Date;
   }) => {
-    setSelectedVideo(video as any);
+    setSelectedVideo(video as Video);
     setIsModalOpen(true);
   };
 

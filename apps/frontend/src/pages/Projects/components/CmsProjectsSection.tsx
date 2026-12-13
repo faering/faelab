@@ -60,8 +60,8 @@ function safeParsePersistedState(raw: string | null): PersistedCmsState | null {
     if (!parsed || typeof parsed !== 'object') return null;
 
     const obj = parsed as Record<string, unknown>;
-    const view = obj.view as any;
-    const draft = obj.draft as any;
+    const view = obj.view as Record<string, unknown> | null | undefined;
+    const draft = obj.draft as Record<string, unknown> | null | undefined;
 
     const viewIsValid =
       view &&
